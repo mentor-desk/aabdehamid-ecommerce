@@ -69,3 +69,60 @@ php artisan test
 
 - Laravel: 13.44.1
 - PHP: 8.5.0
+
+
+## Database Setup
+
+### Requirements
+- MySQL 8.0 or later
+- PHP and Composer
+
+### 1. Create the database
+
+Create a MySQL database named `shop`:
+
+```sql
+CREATE DATABASE shop
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+### 2. Create a dedicated database user
+
+Create a MySQL user and grant it access to the `shop` database:
+
+```sql
+CREATE USER 'shop_user'@'localhost'
+IDENTIFIED BY 'YOUR_SECURE_PASSWORD';
+
+GRANT ALL PRIVILEGES ON shop.* TO 'shop_user'@'localhost';
+```
+
+Replace `YOUR_SECURE_PASSWORD` with a strong password.
+
+### 3. Configure environment variables
+
+Copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Update the database settings in `.env`:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=shop
+DB_USERNAME=shop_user
+DB_PASSWORD=YOUR_SECURE_PASSWORD
+```
+
+### 4. Run database migrations
+
+```bash
+php artisan migrate
+```
+
+This creates the database tables required by the application.
