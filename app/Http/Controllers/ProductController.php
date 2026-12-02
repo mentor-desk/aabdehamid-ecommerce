@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Http\Controllers;
 
 use App\Contracts\ProductCatalog;
@@ -10,9 +9,7 @@ class ProductController extends Controller
 {
     public function __construct(
         private ProductCatalog $catalog
-    )
-    {
-    }
+    ) {}
 
     public function index(): JsonResponse
     {
