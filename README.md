@@ -1,11 +1,10 @@
-# Ecommerce API
-
-A Laravel-based eCommerce API.
+# Laravel eCommerce API
 
 ## Requirements
 
-- PHP 8.5
+- PHP 8.5.0
 - Composer 2.8.12
+- Laravel 13.44.1
 
 ## Installation
 
@@ -27,13 +26,7 @@ A Laravel-based eCommerce API.
    composer install
    ```
 
-4. Create your environment file:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   On Windows PowerShell:
+4. Create the environment file (PowerShell):
 
    ```powershell
    Copy-Item .env.example .env
@@ -45,7 +38,7 @@ A Laravel-based eCommerce API.
    php artisan key:generate
    ```
 
-6. Run migrations:
+6. Configure your database settings in `.env`, then run migrations:
 
    ```bash
    php artisan migrate
@@ -53,76 +46,24 @@ A Laravel-based eCommerce API.
 
 ## Running the Application
 
+Start the Laravel development server:
+
 ```bash
 php artisan serve
 ```
 
-Visit http://127.0.0.1:8000.
+The application will be available at:
+
+`http://127.0.0.1:8000`
 
 ## Running Tests
+
+Run the test suite:
 
 ```bash
 php artisan test
 ```
 
-## Versions
+## PHP Version
 
-- Laravel: 13.44.1
-- PHP: 8.5.0
-
-
-## Database Setup
-
-### Requirements
-- MySQL 8.0 or later
-- PHP and Composer
-
-### 1. Create the database
-
-Create a MySQL database named `shop`:
-
-```sql
-CREATE DATABASE shop
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
-```
-
-### 2. Create a dedicated database user
-
-Create a MySQL user and grant it access to the `shop` database:
-
-```sql
-CREATE USER 'shop_user'@'localhost'
-IDENTIFIED BY 'YOUR_SECURE_PASSWORD';
-
-GRANT ALL PRIVILEGES ON shop.* TO 'shop_user'@'localhost';
-```
-
-Replace `YOUR_SECURE_PASSWORD` with a strong password.
-
-### 3. Configure environment variables
-
-Copy `.env.example` to `.env`:
-
-```bash
-cp .env.example .env
-```
-
-Update the database settings in `.env`:
-
-```dotenv
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=shop
-DB_USERNAME=shop_user
-DB_PASSWORD=YOUR_SECURE_PASSWORD
-```
-
-### 4. Run database migrations
-
-```bash
-php artisan migrate
-```
-
-This creates the database tables required by the application.
+The project was developed using **PHP 8.5.0**.
